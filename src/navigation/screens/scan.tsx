@@ -1,7 +1,7 @@
-import { Text } from '@react-navigation/elements';
-import { StyleSheet, View } from 'react-native';
 
-export function Updates() {
+import { StyleSheet, View,Text } from 'react-native';
+
+export function Scan() {
   return (
     <View style={styles.container}>
       <Text>Updates Screen</Text>

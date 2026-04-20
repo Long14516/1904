@@ -1,65 +1,158 @@
-# Starter Template with React Navigation
+# 🛒 Grocery App (React Native)
 
-This is a minimal starter template for React Native apps using Expo and React Navigation.
-
-It includes the following:
-
-- Example [Native Stack](https://reactnavigation.org/docs/native-stack-navigator) with a nested [Bottom Tab](https://reactnavigation.org/docs/bottom-tab-navigator)
-- Web support with [React Native for Web](https://necolas.github.io/react-native-web/)
-- TypeScript support and configured for React Navigation
-- Automatic [deep link](https://reactnavigation.org/docs/deep-linking) and [URL handling configuration](https://reactnavigation.org/docs/configuring-links)
-- Theme support [based on system appearance](https://reactnavigation.org/docs/themes/#using-the-operating-system-preferences)
-- Expo [Development Build](https://docs.expo.dev/develop/development-builds/introduction/) with [Continuous Native Generation](https://docs.expo.dev/workflow/continuous-native-generation/)
-
-## Getting Started
-
-1. Create a new project using this template:
-
-   ```sh
-   npx create-expo-app@latest --template react-navigation/template
-   ```
-
-2. Edit the `app.json` file to configure the `name`, `slug`, `scheme` and bundle identifiers (`ios.bundleIdentifier` and `android.bundleIdentifier`) for your app.
-
-3. Edit the `src/App.tsx` file to start working on your app.
-
-## Running the app
-
-- Install the dependencies:
-
-  ```sh
-  npm install
-  ```
-
-- Start the development server:
-
-  ```sh
-  npm start
-  ```
-
-- Build and run iOS and Android development builds:
-
-  ```sh
-  npm run ios
-  # or
-  npm run android
-  ```
-
-- In the terminal running the development server, press `i` to open the iOS simulator, `a` to open the Android device or emulator, or `w` to open the web browser.
-
-## Notes
-
-This project uses a [development build](https://docs.expo.dev/develop/development-builds/introduction/) and cannot be run with [Expo Go](https://expo.dev/go). To run the app with Expo Go, edit the `package.json` file, remove the `expo-dev-client` package and `--dev-client` flag from the `start` script.
-
-We highly recommend using the development builds for normal development and testing.
-
-The `ios` and `android` folder are gitignored in the project by default as they are automatically generated during the build process ([Continuous Native Generation](https://docs.expo.dev/workflow/continuous-native-generation/)). This means that you should not edit these folders directly and use [config plugins](https://docs.expo.dev/config-plugins/) instead. However, if you need to edit these folders, you can remove them from the `.gitignore` file so that they are tracked by git.
-
-## Resources
-
-- [React Navigation documentation](https://reactnavigation.org/)
-- [Expo documentation](https://docs.expo.dev/)
+Ứng dụng mua sắm thực phẩm được xây dựng bằng **React Native + Expo**, mô phỏng trải nghiệm mua hàng cơ bản như tìm kiếm, lọc sản phẩm, giỏ hàng và danh sách yêu thích.
 
 ---
 
-Demo assets are from [lucide.dev](https://lucide.dev/)
+## 🚀 Tính năng chính
+
+### 🔍 Tìm kiếm sản phẩm
+
+* Tìm sản phẩm theo tên
+* Kết hợp với bộ lọc (Filter)
+
+### 🎯 Lọc sản phẩm
+
+* Lọc theo **Category**
+* Lọc theo **Brand**
+* Áp dụng filter realtime vào danh sách
+
+### 🛒 Giỏ hàng (Cart)
+
+* Thêm sản phẩm
+* Tăng / giảm số lượng
+* Tính tổng tiền
+* Giao diện giống app thực tế
+
+### ❤️ Yêu thích (Favourite)
+
+* Hiển thị danh sách sản phẩm đã thích
+* Thêm tất cả vào giỏ hàng
+
+### 🧭 Navigation
+
+* Bottom Tab Navigation
+* Stack Navigation cho từng màn hình
+
+---
+
+## 📱 Screens
+
+* Splash Screen
+* Onboarding
+* Login / OTP / Location
+* Explore (Danh sách sản phẩm)
+* Filter
+* Product Detail
+* Cart
+* Favourite
+* Profile
+
+---
+
+## 🛠️ Công nghệ sử dụng
+
+* React Native
+* Expo
+* React Navigation
+
+  * Bottom Tabs
+  * Native Stack
+* TypeScript
+* Vector Icons (Expo)
+
+---
+
+## 📂 Cấu trúc thư mục
+
+```
+src/
+│
+├── assets/        # hình ảnh
+├── screens/       # các màn hình
+│   ├── CartScreen.tsx
+│   ├── Explore.tsx
+│   ├── Filter.tsx
+│   ├── FavoriteScreen.tsx
+│   └── ...
+│
+├── navigation/    # cấu hình navigation
+├── data/          # dữ liệu giả (products)
+```
+
+---
+
+## ⚙️ Cài đặt & chạy project
+
+### 1. Clone project
+
+```bash
+git clone <your-repo>
+cd project
+```
+
+### 2. Cài dependencies
+
+```bash
+npm install
+```
+
+### 3. Chạy app
+
+```bash
+npx expo start
+```
+
+### 🔥 Nếu lỗi cache
+
+```bash
+npx expo start -c
+```
+
+---
+
+## 📸 Demo UI
+
+* Search + Filter
+* Cart
+* Favourite
+
+*(Bạn có thể chèn ảnh demo ở đây)*
+
+---
+
+## 🧠 Ghi chú
+
+* Dữ liệu hiện tại là **mock data (local)**
+* Filter sử dụng `navigation params`
+* Chưa kết nối API / backend
+
+---
+
+## 🚧 Hướng phát triển
+
+* Kết nối API thật
+* Authentication (JWT)
+* Thanh toán (Payment)
+* Lưu giỏ hàng (AsyncStorage / DB)
+* Dark mode
+
+---
+
+## 👨‍💻 Tác giả
+
+* Ngô Hoàng Long D18CNPM4 - MSV 23810310184
+
+---
+
+## 🖼️ Demo giao diện
+
+![App UI](./src/assets/1.jpg)
+![App UI](./src/assets/2.jpg)
+![App UI](./src/assets/3.jpg)
+![App UI](./src/assets/4.jpg)
+
+## ⭐ License
+
+MIT License
+# 1904

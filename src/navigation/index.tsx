@@ -1,105 +1,164 @@
+import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
-import { HeaderButton, Text } from '@react-navigation/elements';
-import {
-  createStaticNavigation,
-  StaticParamList,
-} from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { Image } from 'react-native';
-import bell from '../assets/bell.png';
-import newspaper from '../assets/newspaper.png';
-import { Home } from './screens/Home';
-import { Profile } from './screens/Profile';
-import { Settings } from './screens/Settings';
-import { Updates } from './screens/Updates';
-import { NotFound } from './screens/NotFound';
+import AntDesign from '@expo/vector-icons/AntDesign';
+import { Splash } from './screens/Splash';
+import Profile from './screens/Profile';
+import ExploreScreen from './screens/List';
+import CartScreen from './screens/Cart';
+import { Scan } from './screens/scan';
+import { Onboarding } from './screens/onboarding';
+import Login from './screens/Sign';
+import EnterPhone from './screens/Phone';
+import OTP1 from './screens/Otp';
+import Location1 from './screens/Location';
+import Login12 from './screens/Login';
+import Entypo from '@expo/vector-icons/Entypo';
+import ProductDetail from './screens/Detail';
+import ProductList from './screens/Productlist';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
+import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
+import Explore from './screens/Sreach';
+import Filter from './screens/Fillter';
+import FavoriteScreen from './screens/FavoriteScreen';
+const Tab = createBottomTabNavigator();
 
-const HomeTabs = createBottomTabNavigator({
-  screens: {
-    Home: {
-      screen: Home,
-      options: {
-        title: 'Feed',
-        tabBarIcon: ({ color, size }) => (
-          <Image
-            source={newspaper}
-            tintColor={color}
-            style={{
-              width: size,
-              height: size,
-            }}
-          />
-        ),
-      },
-    },
-    Updates: {
-      screen: Updates,
-      options: {
-        tabBarIcon: ({ color, size }) => (
-          <Image
-            source={bell}
-            tintColor={color}
-            style={{
-              width: size,
-              height: size,
-            }}
-          />
-        ),
-      },
-    },
-  },
-});
+export type RootStackParamList = { Splash: undefined;Onboard:undefined; Sign:undefined;Phone:undefined;OTP:undefined;Location:undefined;Log:undefined;Profile: undefined;Filter:undefined; Search:undefined;   ProductDetail: { product: any }; ProductList: { product: any };Checkout: undefined; Payment: undefined};
 
-const RootStack = createNativeStackNavigator({
-  screens: {
-    HomeTabs: {
-      screen: HomeTabs,
-      options: {
-        title: 'Home',
-        headerShown: false,
-      },
-    },
-    Profile: {
-      screen: Profile,
-      linking: {
-        path: ':user(@[a-zA-Z0-9-_]+)',
-        parse: {
-          user: (value) => value.replace(/^@/, ''),
-        },
-        stringify: {
-          user: (value) => `@${value}`,
-        },
-      },
-    },
-    Settings: {
-      screen: Settings,
-      options: ({ navigation }) => ({
-        presentation: 'modal',
-        headerRight: () => (
-          <HeaderButton onPress={navigation.goBack}>
-            <Text>Close</Text>
-          </HeaderButton>
-        ),
-      }),
-    },
-    NotFound: {
-      screen: NotFound,
-      options: {
-        title: '404',
-      },
-      linking: {
-        path: '*',
-      },
-    },
-  },
-});
+const Stack = createNativeStackNavigator<RootStackParamList>();
+const ExploreStack = createNativeStackNavigator();
 
-export const Navigation = createStaticNavigation(RootStack);
+function ExploreStackScreen() {
+  return (
+    <ExploreStack.Navigator screenOptions={{ headerShown: false }}>
+      <ExploreStack.Screen name="ExploreMain" component={ExploreScreen} />
+      <ExploreStack.Screen name="Search" component={Explore} />
+      <ExploreStack.Screen name="Filter" component={Filter} />
+    </ExploreStack.Navigator>
+  );
+}
+function HomeTabs() {
+  return (
+    
+    <Tab.Navigator screenOptions={{ headerShown: false }}>
 
-type RootStackParamList = StaticParamList<typeof RootStack>;
+      <Tab.Screen
+        name="Shop"
+        component={Profile}
+        options={{
+          tabBarIcon: ({ color }) => (
+            <AntDesign name="home" size={24} color={color} />
+          ),
+        }}
+      />
 
-declare global {
-  namespace ReactNavigation {
-    interface RootParamList extends RootStackParamList {}
-  }
+    <Tab.Screen
+  name="Explore"
+  component={ExploreStackScreen}
+  options={{
+    tabBarIcon: ({ color }) => (
+      <Entypo name="magnifying-glass" size={24} color={color} />
+    ),
+  }}
+/>
+      
+      <Tab.Screen
+        name="Cart"
+        component={CartScreen}
+        options={{
+          tabBarIcon: ({ color }) => (
+                <AntDesign name="shopping-cart" size={24} color={color} />
+          ),
+        }}
+      />
+<Tab.Screen
+  name="Favorite"
+  component={FavoriteScreen}
+  options={{
+    tabBarIcon: ({ color }) => (
+      <MaterialIcons name="favorite-border" size={24} color={color} />
+    ),
+  }}
+/>
+
+      <Tab.Screen
+        name="Account"
+        component={Scan}
+        options={{
+          tabBarIcon: ({ color }) => (
+            <MaterialCommunityIcons name="account" size={24} color="black" />
+          ),
+        }}
+      />
+
+    </Tab.Navigator>
+  );
+}
+
+export default function Navigation() {
+  return (
+    <NavigationContainer>
+
+      <Stack.Navigator>
+
+        <Stack.Screen
+          name="Splash"
+          component={Splash}
+          options={{ headerShown: false }}
+        />
+           <Stack.Screen
+          name="Onboard"
+          component={Onboarding}
+          options={{ headerShown: false }}
+        />
+            <Stack.Screen
+          name="Sign"
+          component={Login}
+          options={{ headerShown: false }}
+        />
+              <Stack.Screen
+          name="Phone"
+          component={EnterPhone}
+          options={{ headerShown: false }}
+        />
+              <Stack.Screen
+          name="OTP"
+          component={OTP1}
+          options={{ headerShown: false }}
+        />
+                <Stack.Screen
+          name="Location"
+          component={Location1}
+          options={{ headerShown: false }}
+        />
+                  <Stack.Screen
+          name="Log"
+          component={Login12}
+          options={{ headerShown: false }}
+        />
+        <Stack.Screen
+  name="ProductDetail"
+  component={ProductDetail}
+  options={{ headerShown: false }}
+/>
+        <Stack.Screen
+  name="ProductList"
+  component={ProductList}
+  options={{ headerShown: false }}
+/>
+<Stack.Screen name="Search" component={Explore}  options={{ headerShown: false }} />
+<Stack.Screen name="Filter" component={Filter}  options={{ headerShown: false }} />
+        <Stack.Screen
+          name="Profile"
+          component={HomeTabs}
+          options={{ headerShown: false }}
+        />
+
+     
+        
+
+      </Stack.Navigator>
+
+    </NavigationContainer>
+  );
 }
